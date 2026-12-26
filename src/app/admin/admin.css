@@ -1,0 +1,197 @@
+.admin h1 {
+  font-size: clamp(38px, 4.65vw, 68px);
+}
+.login {
+  max-width: 462px;
+  margin: 4vh auto;
+  background: var(--soft);
+  border-radius: 16px;
+  padding: 44px;
+}
+.login svg,
+.empty svg {
+  color: var(--charcoal);
+}
+.login h1 {
+  font-size: clamp(32px, 4vw, 43px);
+  margin: 20px 0 32px;
+}
+.login p {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.login .btn {
+  margin-top: 22px;
+  width: 100%;
+}
+.admin-head,
+.admin-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.admin-tools {
+  margin-block: 28px 16px;
+}
+.admin select {
+  font:
+    500 16px "DM Sans Variable",
+    sans-serif;
+  display: block;
+  border-radius: 10px;
+  border: 1px solid var(--control);
+  padding: 10px 24px 10px 12px;
+  color: inherit;
+  background: var(--paper);
+}
+.model-settings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 430px) auto;
+  align-items: center;
+  gap: 12px 18px;
+  padding: 26px 28px;
+  margin-top: 32px;
+  background: var(--soft);
+  border-radius: 16px;
+}
+.model-settings label {
+  margin: 0 0 4px;
+  font: 500 26px/1.1 var(--serif);
+  letter-spacing: -0.025em;
+}
+.model-settings strong {
+  color: var(--ink);
+}
+.model-settings select {
+  min-width: 0;
+  width: 100%;
+  min-height: 46px;
+  text-overflow: ellipsis;
+}
+.model-settings .btn {
+  min-height: 46px;
+  padding: 10px 20px;
+}
+.model-settings .btn:disabled {
+  cursor: default;
+}
+.model-settings > p {
+  grid-column: 1/-1;
+}
+.empty {
+  text-align: center;
+  border-top: 1px solid var(--line);
+  padding: 64px 18px;
+}
+.empty h2,
+.order h2 {
+  font-size: 28px;
+  margin: 12px 0;
+}
+.order {
+  display: grid;
+  grid-template-columns: 125px 1.2fr 1fr auto;
+  align-items: center;
+  gap: 24px;
+  border-top: 1px solid var(--line);
+  padding: 22px 0;
+}
+.order strong {
+  display: block;
+  margin: 6px 0;
+}
+.order label {
+  font-size: 15px;
+}
+.order label select {
+  margin-top: 8px;
+}
+.customer {
+  overflow-wrap: anywhere;
+}
+.customer a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.customer p {
+  white-space: pre-wrap;
+  margin-top: 8px;
+}
+.thumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: var(--sand);
+  padding: 8px;
+}
+.thumb img {
+  max-height: 110px;
+}
+.thumb svg {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  background: var(--paper);
+  border-radius: 50%;
+  padding: 3px;
+}
+.full-art {
+  display: grid;
+  gap: 18px;
+  padding: 26px;
+  justify-items: center;
+}
+.full-art img {
+  max-height: 70dvh;
+  object-fit: contain;
+}
+@media (max-width: 900px) {
+  .model-settings {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .model-settings > div {
+    grid-column: 1/-1;
+  }
+  .order {
+    grid-template-columns: 110px 1fr;
+  }
+  .customer,
+  .order label {
+    grid-column: 2;
+  }
+}
+@media (max-width: 520px) {
+  .model-settings {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+  .login {
+    padding: 24px;
+    margin-top: 3vh;
+  }
+  .admin-head {
+    align-items: start;
+    flex-wrap: wrap;
+  }
+  .header-content .link {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .customer,
+  .order label {
+    grid-column: 1/-1;
+  }
+  .order {
+    grid-template-columns: 84px 1fr;
+    gap: 14px;
+  }
+  .order h2 {
+    font-size: 19px;
+  }
+  .order p {
+    font-size: 14px;
+  }
+}
