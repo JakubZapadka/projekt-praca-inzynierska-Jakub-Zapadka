@@ -10,7 +10,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { dimensions, frames, money, printRatio, sizes, type Size } from "./catalog";
-import { styles, type ArtStyle } from "./styles";
+import { aiStyles, styles, type CreatorStyle } from "./styles";
 import { acceptedTypes, type Photo } from "./photos";
 import { useVariants } from "./useVariants";
 import { useAi } from "./useAi";
@@ -18,14 +18,21 @@ import Modal from "./Modal";
 
 interface CreatorProps {
   photo: Photo;
-  style: ArtStyle;
-  setStyle: (style: ArtStyle) => void;
+  style: CreatorStyle;
+  setStyle: (style: CreatorStyle) => void;
   changePhoto: (file: File) => void;
   error: string;
   close: () => void;
 }
 
-export default function Creator({ photo, style, setStyle, error, close, changePhoto }: CreatorProps) {
+export default function Creator({
+  photo,
+  style: selectedStyle,
+  setStyle,
+  error,
+  close,
+  changePhoto,
+}: CreatorProps) {
   const [size, setSize] = useState<Size | null>(null);
   const [horizontal, setHorizontal] = useState(photo.width > photo.height);
   const [frame, setFrame] = useState(frames[0]);
@@ -36,9 +43,11 @@ export default function Creator({ photo, style, setStyle, error, close, changePh
   const [message, setMessage] = useState("");
   const [number, setNumber] = useState("");
   const ratio = size ? printRatio(size, horizontal) : photo.width / photo.height;
-  const ai = useAi(photo, style.id, size, horizontal);
+  const ai = useAi(photo, selectedStyle.id, size, horizontal);
   const aiMode = Boolean(ai.provider);
-  const preview = useVariants(photo, style.id, size && ai.provider === null ? ratio : null);
+  const localStyle = selectedStyle.id === "text" ? styles[0] : selectedStyle;
+  const style = aiMode ? selectedStyle : localStyle;
+  const preview = useVariants(photo, localStyle.id, size && ai.provider === null ? ratio : null);
   const pair = aiMode ? ai.result?.images : preview?.pair;
   const variant = pair && !pair[selection] ? 1 - selection : selection;
   const chosen = pair?.[variant];
@@ -241,8 +250,8 @@ export default function Creator({ photo, style, setStyle, error, close, changePh
             )}
             <fieldset disabled={ai.loading}>
               <legend>Styl</legend>
-              <div className="choices">
-                {styles.map((s) => (
+              <div className="choices styles">
+                {(aiMode ? aiStyles : styles).map((s) => (
                   <button
                     key={s.id}
                     aria-pressed={s === style}
@@ -277,11 +286,16 @@ export default function Creator({ photo, style, setStyle, error, close, changePh
             {aiMode && (
               <div className="ai-input">
                 <label>
-                  Opis obrazu <span>(opcjonalnie)</span>
+                  Opis obrazu <span>{ai.promptRequired ? "(wymagany)" : "(opcjonalnie)"}</span>
                   <textarea
+                    required={ai.promptRequired}
                     maxLength={500}
                     rows={2}
-                    placeholder="Np. W tle dodaj łąkę i ciepłe światło zachodu słońca."
+                    placeholder={
+                      ai.promptRequired
+                        ? "Np. Zamień zdjęcie w plakat w stylu retro, w odcieniach zieleni."
+                        : "Np. W tle dodaj łąkę i ciepłe światło zachodu słońca."
+                    }
                     value={ai.prompt}
                     disabled={ai.loading}
                     onChange={(e) => ai.setPrompt(e.target.value)}
@@ -289,7 +303,7 @@ export default function Creator({ photo, style, setStyle, error, close, changePh
                 </label>
                 <button
                   className="btn generate"
-                  disabled={!size || ai.loading}
+                  disabled={!size || ai.missingPrompt || ai.loading}
                   onClick={() => {
                     setVariant(0);
                     void ai.generate();

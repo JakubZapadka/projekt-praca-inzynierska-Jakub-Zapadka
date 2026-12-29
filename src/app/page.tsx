@@ -7,7 +7,7 @@ import Gallery from "@/Gallery";
 import Creator from "@/Creator";
 import { acceptedTypes, readPhoto, type Photo } from "@/photos";
 import { dimensions, money, sizes } from "@/catalog";
-import { styles, type ArtStyle } from "@/styles";
+import { styles, type CreatorStyle } from "@/styles";
 
 const links = [
   ["jak-to-dziala", "Jak to działa"],
@@ -48,7 +48,7 @@ const faq = [
   ],
   [
     "Co się dzieje z moim zdjęciem?",
-    "Filtry lokalne przetwarzają zdjęcie w przeglądarce. W trybie AI zdjęcie i opcjonalny opis trafiają przez OpenRouter do dostawcy modelu. Po złożeniu zamówienia zapisujemy wybrany obraz i dane z formularza.",
+    "Filtry lokalne przetwarzają zdjęcie w przeglądarce. W trybie AI zdjęcie i wpisany opis trafiają przez OpenRouter do dostawcy modelu. Opcja „Tylko tekst” również korzysta ze zdjęcia i wymaga opisu stylu. Po złożeniu zamówienia zapisujemy wybrany obraz i dane z formularza.",
   ],
   [
     "Jak wygląda płatność i dostawa?",
@@ -92,12 +92,12 @@ export default function Home() {
   const input = useRef<HTMLInputElement>(null);
   const [photo, setPhoto] = useState<Photo | null>(null);
   const [revision, setRevision] = useState(0);
-  const [style, setStyle] = useState<ArtStyle>(styles[0]);
+  const [style, setStyle] = useState<CreatorStyle>(styles[0]);
   const [drag, setDrag] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  async function loadPhoto(file: File | string, chosen: ArtStyle = styles[0]) {
+  async function loadPhoto(file: File | string, chosen: CreatorStyle = styles[0]) {
     if (busy) return;
     setError("");
     setBusy(true);

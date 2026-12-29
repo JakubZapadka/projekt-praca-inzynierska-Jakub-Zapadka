@@ -189,6 +189,9 @@ form label {
   display: flex;
   gap: 7px;
 }
+.ai-mode .styles {
+  flex-wrap: wrap;
+}
 .choices button {
   display: flex;
   align-items: center;
@@ -373,6 +376,9 @@ form textarea {
   .choices button {
     padding: 8px 4px;
     font-size: 13px;
+  }
+  .ai-mode .styles button {
+    flex-basis: 26%;
   }
   .variants button {
     display: grid;

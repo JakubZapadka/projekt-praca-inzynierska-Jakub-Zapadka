@@ -1,6 +1,6 @@
 import sharp from "sharp";
 import { centerCrop, printRatio, sizes } from "./catalog.ts";
-import { styles, type StyleId } from "./styles.ts";
+import { aiStyles, type CreatorStyle, type StyleId } from "./styles.ts";
 
 const endpoint = "https://openrouter.ai/api/v1/images";
 const jpeg = "data:image/jpeg;base64,";
@@ -33,7 +33,7 @@ const techniques: Record<StyleId, [string, string]> = {
 
 export type Generation = {
   image: string;
-  style: StyleId;
+  style: CreatorStyle["id"];
   prompt: string;
   ratio: number;
 };
@@ -41,9 +41,10 @@ export type Generation = {
 export async function readGeneration(input: Record<string, unknown>): Promise<Generation> {
   const { image, horizontal, prompt = "" } = input;
   const size = sizes.find((s) => s.id === input.size);
-  const style = styles.find((s) => s.id === input.style);
+  const style = aiStyles.find((s) => s.id === input.style);
   if (!style || !size || typeof horizontal !== "boolean") throw new Error("Wybierz styl i rozmiar obrazu.");
   if (typeof prompt !== "string" || prompt.length > 500) throw new Error("Opis może mieć do 500 znaków.");
+  if (style.id === "text" && !prompt.trim()) throw new Error("Wpisz opis obrazu.");
   if (typeof image !== "string" || !image.startsWith(jpeg) || image.length > 6_000_000)
     throw new Error("Wybierz poprawne zdjęcie.");
   try {
@@ -66,7 +67,9 @@ function promptFor(input: Generation, index: 0 | 1) {
   return [
     "Transform the attached photograph into a single full-bleed piece of printable wall art.",
     "Keep the subjects recognizable, including facial features, expressions and distinguishing details.",
-    techniques[input.style][index],
+    input.style === "text"
+      ? "Use the customer's description to determine the artistic style of the photo."
+      : techniques[input.style][index],
     index === 0
       ? "Closely follow the composition of the original."
       : "Use a bolder artistic interpretation while preserving identity.",

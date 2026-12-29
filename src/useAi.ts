@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { printRatio, type Size } from "./catalog";
 import type { Photo } from "./photos";
-import type { StyleId } from "./styles";
+import type { CreatorStyle } from "./styles";
 
 type Result = { images: (string | null)[]; prompt: string; warning?: string };
 
-export function useAi(photo: Photo, style: StyleId, size: Size | null, horizontal: boolean) {
+export function useAi(photo: Photo, style: CreatorStyle["id"], size: Size | null, horizontal: boolean) {
   const key = size ? `${style}:${printRatio(size, horizontal)}` : "";
   const [provider, setProvider] = useState<string | null>();
   const [results, setResults] = useState<Record<string, Result>>({});
@@ -13,6 +13,8 @@ export function useAi(photo: Photo, style: StyleId, size: Size | null, horizonta
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const active = useRef<AbortController | null>(null);
+  const promptRequired = style === "text";
+  const missingPrompt = promptRequired && !prompt.trim();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -32,7 +34,7 @@ export function useAi(photo: Photo, style: StyleId, size: Size | null, horizonta
   }, []);
 
   async function generate() {
-    if (!size || !provider || active.current) return;
+    if (!size || !provider || missingPrompt || active.current) return;
     const controller = new AbortController();
     active.current = controller;
     setLoading(true);
@@ -73,6 +75,8 @@ export function useAi(photo: Photo, style: StyleId, size: Size | null, horizonta
     provider,
     result: results[key],
     prompt,
+    promptRequired,
+    missingPrompt,
     setPrompt,
     loading,
     error,

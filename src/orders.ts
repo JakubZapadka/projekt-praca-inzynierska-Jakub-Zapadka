@@ -1,5 +1,5 @@
 import { dimensions, frames, printRatio, sizes } from "./catalog.ts";
-import { styles } from "./styles.ts";
+import { aiStyles, styles } from "./styles.ts";
 
 export const statuses = ["Nowe", "W realizacji", "Zrealizowane", "Anulowane"] as const;
 export type Status = (typeof statuses)[number];
@@ -28,7 +28,7 @@ export function parseOrder(input: Record<string, unknown>) {
   const note = typeof input.note === "string" ? input.note.trim() : "";
   const frame = frames.find((f) => f.id === input.frame);
   const size = sizes.find((s) => s.id === input.size);
-  const style = styles.find((s) => s.id === input.style);
+  const style = (input.source === "ai" ? aiStyles : styles).find((s) => s.id === input.style);
   const { variant, horizontal, image } = input;
   if (
     name.length < 2 ||
