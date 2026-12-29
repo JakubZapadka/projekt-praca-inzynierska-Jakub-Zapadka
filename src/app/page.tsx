@@ -48,7 +48,7 @@ const faq = [
   ],
   [
     "Co się dzieje z moim zdjęciem?",
-    "Podgląd powstaje w przeglądarce. Jeśli klikniesz „Generuj 2 obrazy”, prześlemy zdjęcie i opis przez OpenRouter do dostawcy wskazanego w kreatorze. Po złożeniu zamówienia zapisujemy wybrany obraz i dane z formularza.",
+    "Filtry lokalne przetwarzają zdjęcie w przeglądarce. W trybie AI zdjęcie i opcjonalny opis trafiają przez OpenRouter do dostawcy modelu. Po złożeniu zamówienia zapisujemy wybrany obraz i dane z formularza.",
   ],
   [
     "Jak wygląda płatność i dostawa?",

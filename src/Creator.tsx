@@ -287,10 +287,6 @@ export default function Creator({ photo, style, setStyle, error, close, changePh
                     onChange={(e) => ai.setPrompt(e.target.value)}
                   />
                 </label>
-                <p className="fine">
-                  Po kliknięciu „Generuj” wyślemy zdjęcie i opis przez OpenRouter do dostawcy modelu (
-                  {ai.provider}).
-                </p>
                 <button
                   className="btn generate"
                   disabled={!size || ai.loading}
